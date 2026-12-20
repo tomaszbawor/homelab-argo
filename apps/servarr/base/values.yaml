@@ -67,7 +67,7 @@ qbittorrent:
     accessMode: ReadWriteMany
 prowlarr:
   image:
-    tag: 2.3.5
+    tag: 2.7.0
     repository: lscr.io/linuxserver/prowlarr
   ingress:
     enabled: true
