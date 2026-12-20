@@ -211,7 +211,8 @@ def seerr():
         login.pop("hostname")
         call(url + "auth/jellyfin", login)
     for a, folder in [("sonarr", "tv"), ("radarr", "movies")]:
-        profile = next(x for x in arr(a, "qualityprofile") if x["name"] == "HD-1080p")
+        target = "WEB-1080p" if a == "sonarr" else "HD Bluray + WEB"
+        profile = next(x for x in arr(a, "qualityprofile") if x["name"] == target)
         cfg = dict(
             name=a.title(),
             hostname="servarr-" + a,
@@ -411,3 +412,8 @@ bazarr()
 cleanup()
 flare()
 indexers()
+for app in ("sonarr", "radarr"):
+    if not arr(app, "indexer"):
+        raise RuntimeError(f"No indexers available for {app}")
+    if not arr(app, "config/mediamanagement")["copyUsingHardlinks"]:
+        raise RuntimeError(f"Hardlinks disabled for {app}")

@@ -4,6 +4,7 @@
   "timezone": "Europe/Warsaw",
   "prConcurrentLimit": 4,
   "automerge": false,
+  "ignorePaths": ["**/*.sops.yaml"],
   "kubernetes": {
     "managerFilePatterns": ["/^apps\\/.+deployment\\.yaml$/", "/^apps\\/.+automation\\.yaml$/"]
   },
