@@ -86,6 +86,12 @@ spec:
         repoURL: '{{ srcRepoURL }}'
         targetRevision: '{{ srcTargetRevision }}'
       syncPolicy:
+        retry:
+          limit: 8
+          backoff:
+            duration: 10s
+            factor: 2
+            maxDuration: 2m
         automated:
           allowEmpty: true
           prune: true

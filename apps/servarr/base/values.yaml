@@ -206,7 +206,7 @@ lidarr:
   persistence:
     storageClass: longhorn
     size: 2Gi
-    accessMode: ReadWriteMany
+    accessMode: ReadWriteOnce
 readarr:
   enabled: false
   image:
@@ -235,7 +235,7 @@ readarr:
   persistence:
     storageClass: longhorn
     size: 2Gi
-    accessMode: ReadWriteMany
+    accessMode: ReadWriteOnce
 
 seerr:
   enabled: true

@@ -34,3 +34,5 @@ DNS2: "9.9.9.9"
 extraEnvVars:
   TZ: Europe/Warsaw
   FTLCONF_dns_hosts: "192.168.1.200 argocd.entropymaker.com;192.168.1.200 hajimari.entropymaker.com;192.168.1.200 longhorn.entropymaker.com;192.168.1.200 pihole.entropymaker.com;192.168.1.200 sonarr.entropymaker.com;192.168.1.200 radarr.entropymaker.com;192.168.1.200 prowlarr.entropymaker.com;192.168.1.200 qbittorrent.entropymaker.com;192.168.1.200 bazarr.entropymaker.com;192.168.1.200 jellyfin.entropymaker.com;192.168.1.200 cleanuparr.entropymaker.com;192.168.1.200 seerr.entropymaker.com;192.168.1.200 tdarr.entropymaker.com"
+adlists:
+  - https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts
