@@ -175,6 +175,7 @@ def jellyfin():
             )
             call(url + "Users/" + user["Id"] + "/Policy", policy, headers)
         libraries = call(url + "Library/VirtualFolders", headers=headers)
+        added_library = False
         for folder, name, kind in [
             ("tv", "Seriale", "tvshows"),
             ("movies", "Filmy", "movies"),
@@ -190,6 +191,9 @@ def jellyfin():
                     )
                 )
                 call(url + "Library/VirtualFolders?" + query, {}, headers)
+                added_library = True
+        if added_library:
+            call(url + "Library/Refresh", {}, headers)
         print("Jellyfin OK")
     finally:
         call(url + "Sessions/Logout", {}, headers)
