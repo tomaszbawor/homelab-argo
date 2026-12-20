@@ -12,5 +12,5 @@ helmCharts:
     repo: https://charts.kubito.dev
     releaseName: servarr
     namespace: servarr
-    version: "1.3.0"
+    version: "1.5.2"
     valuesFile: values.yaml
