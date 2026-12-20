@@ -39,3 +39,4 @@ extraEnvVars:
   FTLCONF_dns_hosts: "192.168.1.200 argocd.entropymaker.com;192.168.1.200 hajimari.entropymaker.com;192.168.1.200 longhorn.entropymaker.com;192.168.1.200 pihole.entropymaker.com;192.168.1.200 sonarr.entropymaker.com;192.168.1.200 radarr.entropymaker.com;192.168.1.200 prowlarr.entropymaker.com;192.168.1.200 qbittorrent.entropymaker.com;192.168.1.200 bazarr.entropymaker.com;192.168.1.200 jellyfin.entropymaker.com;192.168.1.200 cleanuparr.entropymaker.com;192.168.1.200 seerr.entropymaker.com;192.168.1.142 pve.localdomain pve;192.168.1.222 pihole.baworhome.local;192.168.1.200 ingress.baworhome.local"
 adlists:
   - https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts
+  - https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/multi.txt
