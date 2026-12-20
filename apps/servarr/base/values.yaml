@@ -240,7 +240,7 @@ readarr:
 seerr:
   enabled: true
   image:
-    tag: v3.2.0
+    tag: v3.5.2
     repository: ghcr.io/seerr-team/seerr
   ingress:
     enabled: true
