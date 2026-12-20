@@ -3,6 +3,7 @@ configMapGenerator:
   - behavior: merge
     literals:
       - kustomize.buildOptions="--enable-alpha-plugins --enable-helm"
+      - timeout.reconciliation=15s
       - |
         repository.credentials=- passwordSecret:
             key: git_token
@@ -20,6 +21,6 @@ configMapGenerator:
 kind: Kustomization
 namespace: argocd
 resources:
-  - github.com/argoproj-labs/argocd-autopilot/manifests/base?ref=v0.4.20
+  - https://raw.githubusercontent.com/argoproj/argo-cd/v3.6.7/manifests/install.yaml
     # New resources
   - ./ingress.yaml

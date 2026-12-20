@@ -1,4 +1,7 @@
 creation_rules:
+  - path_regex: apps.sops.yaml
+    encrypted_suffix: Templates
+    age: age1wvz78dtkqrr79qpxxs06e22zxv28raj04hzvmxwwp53ftgx8nejqhl8xkk,age1dk8gwxvkt4smcskqsszj0t6a6xztsu43j6j4528w9j32l9kh3a5qyzv44v
   - path_regex: .*.yaml
     encrypted_regex: "^(data|stringData)$"
     age: age1wvz78dtkqrr79qpxxs06e22zxv28raj04hzvmxwwp53ftgx8nejqhl8xkk

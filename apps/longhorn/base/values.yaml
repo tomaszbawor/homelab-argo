@@ -3,3 +3,7 @@ persistence:
   reclaimPolicy: Retain
 preUpgradeChecker:
   jobEnabled: false
+defaultSettings:
+  defaultDataPath: /var/mnt/longhorn
+  defaultReplicaCount: 1
+  storageOverProvisioningPercentage: 100
