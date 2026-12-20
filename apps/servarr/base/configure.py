@@ -79,7 +79,6 @@ def downloads():
         save_path="/media/downloads",
         temp_path="/media/downloads/incomplete",
         temp_path_enabled=True,
-        max_active_downloads=3,
         max_active_torrents=6,
         queueing_enabled=True,
         max_connec=300,

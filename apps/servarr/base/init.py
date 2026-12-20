@@ -51,6 +51,10 @@ if app == "qbittorrent":
     ini["LegalNotice"]["Accepted"] = "true"
     ini["BitTorrent"].update(
         {
+            # Start closed until the local scheduler checks Europe/Warsaw time.
+            r"Session\QueueingSystemEnabled": "true",
+            r"Session\MaxActiveDownloads": "0",
+            r"Session\IgnoreSlowTorrentsForQueueing": "false",
             r"Session\DefaultSavePath": "/media/downloads",
             r"Session\TempPath": "/media/downloads/incomplete",
             r"Session\TempPathEnabled": "true",

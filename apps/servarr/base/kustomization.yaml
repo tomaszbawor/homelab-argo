@@ -91,3 +91,19 @@ patches:
         annotations:
           nginx.ingress.kubernetes.io/auth-type: basic
           nginx.ingress.kubernetes.io/auth-secret: dashboard-auth
+  - path: qbittorrent-schedule.yaml
+
+# Reuse the pinned image and its curl, jq and time zone database.
+replacements:
+  - source:
+      kind: Deployment
+      name: servarr-qbittorrent
+      fieldPath: spec.template.spec.containers.[name=servarr].image
+    targets:
+      - select:
+          kind: Deployment
+          name: servarr-qbittorrent
+        fieldPaths:
+          - spec.template.spec.containers.[name=download-window].image
+        options:
+          create: true

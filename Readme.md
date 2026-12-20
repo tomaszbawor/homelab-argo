@@ -16,3 +16,7 @@ Klaster odtwarza się z [homelab-proxmox](https://github.com/tomaszbawor/homelab
 Bazy działają na indywidualnych wolumenach RWO Longhorna. Wspólny wolumen NFS udostępnia katalogi `/media/downloads`, `/media/tv` i `/media/movies`. Nie zmieniaj identyfikatora wolumenu mediów podczas odtwarzania aplikacji. Kopie Longhorna obejmują podłączone wolumeny grupy domyślnej. Dane mediów wymagają osobnej kopii na Synology.
 
 Uruchom `mise run validate` z repozytorium infrastruktury. Renderowanie Helm odbywa się w katalogu tymczasowym. Nie zapisuj odszyfrowanych sekretów w tym drzewie.
+
+## Harmonogram qBittorrenta
+
+Kontener `download-window` ustawia trzy miejsca w kolejce pobierania od 01:00 do 07:00 w strefie Europe/Warsaw. Poza tym oknem ustawia zero i co minutę cofa wymuszenie startu nieukończonych pobrań. Seedowanie i ręcznie zatrzymane zadania zachowują swój stan. Przy starcie poda kolejka jest zamknięta do pierwszego sprawdzenia czasu. Godziny i limit są w `apps/servarr/base/qbittorrent-schedule.yaml`.

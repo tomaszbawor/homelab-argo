@@ -1,0 +1,65 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: servarr-qbittorrent
+spec:
+  template:
+    metadata:
+      annotations:
+        kubectl.kubernetes.io/default-container: servarr
+    spec:
+      volumes:
+        - name: qbit-login
+          secret:
+            secretName: media-auth
+            items:
+              - {key: QBIT_PASSWORD, path: password}
+        - name: qbit-session
+          emptyDir: {medium: Memory, sizeLimit: 1Mi}
+      containers:
+        - name: download-window
+          env:
+            - {name: TZ, value: Europe/Warsaw}
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 1000
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: ["ALL"]}
+            seccompProfile: {type: RuntimeDefault}
+          volumeMounts:
+            - {name: qbit-login, mountPath: /login, readOnly: true}
+            - {name: qbit-session, mountPath: /tmp}
+          command:
+            - /bin/sh
+            - -ec
+            - |
+              umask 077
+              api() {
+                endpoint=$1
+                shift
+                curl -fsS --max-time 5 -b /tmp/cookies "http://localhost:8080/api/v2/$endpoint" "$@"
+              }
+              until curl -fs http://localhost:8080/ >/dev/null; do sleep 2; done
+              api auth/login -c /tmp/cookies -d username=admin --data-urlencode password@/login/password >/dev/null
+              while true; do
+                case "$(date +%H)" in
+                  0[1-6]) limit=3 ;;
+                  *) limit=0 ;;
+                esac
+                current=$(api app/preferences)
+                if ! printf %s "$current" | jq -e --argjson n "$limit" '.queueing_enabled and (.dont_count_slow_torrents == false) and .max_active_downloads == $n' >/dev/null; then
+                  api app/setPreferences -d "json={\"queueing_enabled\":true,\"dont_count_slow_torrents\":false,\"max_active_downloads\":$limit}"
+                fi
+                if [ "$limit" = 0 ]; then
+                  forced=$(api 'torrents/info?filter=downloading' | jq -r '[.[] | select(.force_start and .amount_left > 0) | .hash] | join("|")')
+                  if [ -n "$forced" ]; then
+                    api torrents/setForceStart -d value=false --data-urlencode "hashes=$forced"
+                  fi
+                fi
+                if [ "${last:-}" != "$limit" ]; then
+                  echo "$(date -Iseconds) download slots: $limit"
+                  last=$limit
+                fi
+                sleep "$((60 - $(date +%s) % 60))"
+              done
