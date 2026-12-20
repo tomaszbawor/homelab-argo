@@ -1,6 +1,16 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": [
-    "config:recommended"
+  "extends": ["config:recommended"],
+  "timezone": "Europe/Warsaw",
+  "prConcurrentLimit": 4,
+  "automerge": false,
+  "kubernetes": {
+    "managerFilePatterns": ["/^apps\\/.+deployment\\.yaml$/", "/^apps\\/.+automation\\.yaml$/"]
+  },
+  "packageRules": [
+    {
+      "matchUpdateTypes": ["major"],
+      "dependencyDashboardApproval": true
+    }
   ]
 }
