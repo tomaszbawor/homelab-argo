@@ -7,3 +7,5 @@ defaultSettings:
   defaultDataPath: /var/mnt/longhorn
   defaultReplicaCount: 1
   storageOverProvisioningPercentage: 100
+defaultBackupStore:
+  backupTarget: nfs://192.168.1.10:/volume1/longhorn-backups/homelab/longhorn
