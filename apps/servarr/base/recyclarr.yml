@@ -1,0 +1,18 @@
+sonarr:
+  series:
+    base_url: http://servarr-sonarr
+    api_key: !env_var SONARR
+    quality_definition:
+      type: series
+    quality_profiles:
+      - trash_id: 72dae194fc92bf828f32cde7744e51a1
+        name: WEB-1080p
+radarr:
+  movies:
+    base_url: http://servarr-radarr:7878
+    api_key: !env_var RADARR
+    quality_definition:
+      type: movie
+    quality_profiles:
+      - trash_id: d1d67249d3890e49bc12e275d989a7e9
+        name: HD Bluray + WEB

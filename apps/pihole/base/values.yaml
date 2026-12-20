@@ -7,7 +7,7 @@ ingress:
   enabled: true
   ingressClassName: nginx
   annotations:
-    nginx.ingress.kubernetes.io/rewrite-target: /
+    nginx.ingress.kubernetes.io/app-root: /admin/
     nginx.ingress.kubernetes.io/ssl-redirect: "true"
     hajimari.io/enable: "true"
     hajimari.io/appName: Pi-hole

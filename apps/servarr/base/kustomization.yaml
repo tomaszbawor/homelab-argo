@@ -22,6 +22,8 @@ configMapGenerator:
     files: [init.py]
   - name: media-settings
     files: [configure.py]
+  - name: profiles
+    files: [recyclarr.yml]
 
 patches:
   - target:
