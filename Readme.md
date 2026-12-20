@@ -9,7 +9,7 @@ Klaster odtwarza się z [homelab-proxmox](https://github.com/tomaszbawor/homelab
 - `apps/secrets` zawiera operator SOPS ograniczony do przestrzeni `secrets`. Reflector przekazuje wskazane sekrety tylko do wymienionych przestrzeni. Token Cloudflare trafia osobno przez `mise run tls`.
 - `apps/servarr/base/init.py` przygotowuje aplikacje przed startem. Recyclarr uzgadnia profile we wtorki o 03:15 UTC. Zadanie `media-settings` uruchamia `configure.py` co sześć godzin. Po zmianach uruchom `mise run configure` z repozytorium infrastruktury, aby od razu zastosować ustawienia.
 - Konfiguracja przez API dodaje brakujące indeksery i integracje. Usuwanie pozycji z listy w Git nie kasuje istniejących wpisów. Konta, profil napisów i biblioteki powstają podczas inicjalizacji. Rotację haseł istniejących kont trzeba skoordynować z ustawieniami w aplikacjach.
-- Tdarr i Jellyfin montują media tylko do odczytu. Tdarr ma wyłączony węzeł wewnętrzny, a Cleanuparr pracuje w trybie symulacji.
+- Jellyfin montuje media tylko do odczytu. Cleanuparr pracuje w trybie symulacji.
 
 ## Dane i weryfikacja
 
