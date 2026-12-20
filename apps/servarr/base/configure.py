@@ -166,12 +166,12 @@ def jellyfin():
         user = session["User"]
         policy = user["Policy"]
         if (
-            policy["EnableAudioPlaybackTranscoding"]
-            or policy["EnableVideoPlaybackTranscoding"]
+            not policy["EnableAudioPlaybackTranscoding"]
+            or not policy["EnableVideoPlaybackTranscoding"]
         ):
             policy.update(
-                EnableAudioPlaybackTranscoding=False,
-                EnableVideoPlaybackTranscoding=False,
+                EnableAudioPlaybackTranscoding=True,
+                EnableVideoPlaybackTranscoding=True,
             )
             call(url + "Users/" + user["Id"] + "/Policy", policy, headers)
         libraries = call(url + "Library/VirtualFolders", headers=headers)
