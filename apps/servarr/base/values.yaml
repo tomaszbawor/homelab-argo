@@ -20,13 +20,16 @@ jellyfin:
       - hosts:
           - "jellyfin.entropymaker.com"
         secretName: entropymaker-com-tls
+  extraEnvVars:
+    - {name: PUID, value: "1000"}
+    - {name: PGID, value: "1000"}
+    - {name: TZ, value: Europe/Warsaw}
   persistence:
     config:
-      storageClass: longhorn
-      size: 4Gi
-      accessMode: ReadWriteMany
+      existingClaim: jellyfin-rwo
     media:
       existingClaim: servarr-jellyfin-media
+
 sonarr:
   image:
     tag: 4.0.20
@@ -51,20 +54,30 @@ sonarr:
       - hosts:
           - "sonarr.entropymaker.com"
         secretName: entropymaker-com-tls
+  env:
+    PUID: "1000"
+    PGID: "1000"
+    TZ: Europe/Warsaw
+    UMASK: "002"
   persistence:
-    storageClass: longhorn
-    size: 2Gi
-    accessMode: ReadWriteMany
+    enabled: true
+    existingClaim: sonarr-rwo
+
 qbittorrent:
   image:
     tag: 5.3.1
     repository: lscr.io/linuxserver/qbittorrent
   ingress:
     enabled: false
+  env:
+    PUID: "1000"
+    PGID: "1000"
+    TZ: Europe/Warsaw
+    UMASK: "002"
   persistence:
-    storageClass: longhorn
-    size: 2Gi
-    accessMode: ReadWriteMany
+    enabled: true
+    existingClaim: qbittorrent-rwo
+
 prowlarr:
   image:
     tag: 3.1.0
@@ -89,40 +102,17 @@ prowlarr:
       - hosts:
           - "prowlarr.entropymaker.com"
         secretName: entropymaker-com-tls
+  env:
+    PUID: "1000"
+    PGID: "1000"
+    TZ: Europe/Warsaw
+    UMASK: "002"
   persistence:
-    storageClass: longhorn
-    size: 2Gi
-    accessMode: ReadWriteMany
-jellyseerr:
-  image:
-    tag: 2.7.3
-    repository: docker.io/fallenbagel/jellyseerr
-  ingress:
     enabled: true
-    className: nginx
-    annotations:
-      nginx.ingress.kubernetes.io/rewrite-target: /
-      nginx.ingress.kubernetes.io/ssl-redirect: "true"
-      hajimari.io/enable: "true"
-      hajimari.io/appName: Jellyseerr
-      hajimari.io/group: Media
-      hajimari.io/icon: mdi:movie-search
-      hajimari.io/info: Media Requests
-    hosts:
-      - host: jellyseerr.entropymaker.com
-        paths:
-          - path: /
-            pathType: ImplementationSpecific
-    tls:
-      - hosts:
-          - "jellyseerr.entropymaker.com"
-        secretName: entropymaker-com-tls
-  persistence:
-    storageClass: longhorn
-    size: 2Gi
-    accessMode: ReadWriteMany
+    existingClaim: prowlarr-rwo
+
 bazarr:
-  enabled: false
+  enabled: true
   image:
     tag: 1.6.3
     repository: lscr.io/linuxserver/bazarr
@@ -146,10 +136,15 @@ bazarr:
       - hosts:
           - "bazarr.entropymaker.com"
         secretName: entropymaker-com-tls
+  env:
+    PUID: "1000"
+    PGID: "1000"
+    TZ: Europe/Warsaw
+    UMASK: "002"
   persistence:
-    storageClass: longhorn
-    size: 2Gi
-    accessMode: ReadWriteMany
+    enabled: true
+    existingClaim: bazarr-rwo
+
 radarr:
   image:
     tag: 7.0.3
@@ -174,10 +169,15 @@ radarr:
       - hosts:
           - "radarr.entropymaker.com"
         secretName: entropymaker-com-tls
+  env:
+    PUID: "1000"
+    PGID: "1000"
+    TZ: Europe/Warsaw
+    UMASK: "002"
   persistence:
-    storageClass: longhorn
-    size: 2Gi
-    accessMode: ReadWriteMany
+    enabled: true
+    existingClaim: radarr-rwo
+
 lidarr:
   enabled: false
   image:
@@ -238,10 +238,10 @@ readarr:
     accessMode: ReadWriteMany
 
 seerr:
-  enabled: false
+  enabled: true
   image:
     tag: v3.2.0
-    repository: ghcr.io/seerr-team/serr
+    repository: ghcr.io/seerr-team/seerr
   ingress:
     enabled: true
     className: nginx
@@ -262,10 +262,11 @@ seerr:
       - hosts:
           - "seerr.entropymaker.com"
         secretName: entropymaker-com-tls
+  podSecurityContext:
+    fsGroup: 1000
   persistence:
-    storageClass: longhorn
-    size: 1Gi
-    accessMode: ReadWriteMany
+    enabled: true
+    existingClaim: seerr-rwo
 
 flaresolverr:
   enabled: true
@@ -274,9 +275,9 @@ flaresolverr:
     repository: ghcr.io/flaresolverr/flaresolverr
 cleanuparr:
   enabled: true
-  image: 
+  image:
     repository:  ghcr.io/cleanuparr/cleanuparr
-    tag: latest
+    tag: 2.11.3
   ingress:
     enabled: true
     className: nginx
@@ -297,7 +298,11 @@ cleanuparr:
       - hosts:
           - "cleanuparr.entropymaker.com"
         secretName: entropymaker-com-tls
+  env:
+    PUID: "1000"
+    PGID: "1000"
+    TZ: Europe/Warsaw
+    UMASK: "002"
   persistence:
-    storageClass: longhorn
-    size: 2Gi
-    accessMode: ReadWriteMany
+    enabled: true
+    existingClaim: cleanuparr-rwo

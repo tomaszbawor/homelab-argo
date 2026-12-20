@@ -3,6 +3,7 @@ kind: Deployment
 metadata:
   name: tdarr
 spec:
+  strategy: {type: Recreate}
   replicas: 1
   selector:
     matchLabels:
@@ -14,13 +15,13 @@ spec:
     spec:
       containers:
         - name: tdarr
-          image: ghcr.io/haveagitgat/tdarr:2.33.01
+          image: ghcr.io/haveagitgat/tdarr:3.14.00
           ports:
             - containerPort: 8265 # Web UI
             - containerPort: 8266 # Tdarr Server
           env:
             - name: TZ
-              value: "Europe/London"
+              value: "Europe/Warsaw"
             - name: PUID
               value: "1000" # Change as needed
             - name: PGID
@@ -34,7 +35,7 @@ spec:
             - name: webUIPort
               value: "8265"
             - name: internalNode
-              value: "true"
+              value: "false"
             - name: inContainer
               value: "true"
             - name: ffmpegVersion
@@ -44,22 +45,26 @@ spec:
           volumeMounts:
             - name: tdarr-configs
               mountPath: /app/configs
+              subPath: configs
             - name: tdarr-configs
               mountPath: /app/logs
+              subPath: logs
             - name: tdarr-configs
               mountPath: /app/server
+              subPath: server
             - name: media
               mountPath: /media
+              readOnly: true
             - name: transcode-cache
-              mountPath: /shared
+              mountPath: /temp
       volumes:
         - name: tdarr-configs
           persistentVolumeClaim:
-            claimName: tdarr-config
+            claimName: tdarr-rwo
         # Existing claim for media
         - name: media
           persistentVolumeClaim:
             claimName: servarr-jellyfin-media
         - name: transcode-cache
-          persistentVolumeClaim:
-            claimName: tdarr-shared
+          emptyDir:
+            sizeLimit: 30Gi

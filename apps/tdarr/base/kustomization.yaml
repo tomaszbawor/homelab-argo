@@ -4,7 +4,6 @@ namespace: servarr
 
 resources:
   - ./tdarr-deployment.yaml
-  - ./node-deployment.yaml
   - ./pvc-config.yaml
   - ./service.yaml
   - ./ingress.yaml

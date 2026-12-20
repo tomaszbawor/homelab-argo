@@ -3,6 +3,7 @@ kind: Kustomization
 
 resources:
   - ./ns.yaml
+  - config.yaml
   - ./media-pv.yaml
   - ./media-pvc.yaml
   - ./qbittorrent-ingress.yaml
@@ -14,3 +15,74 @@ helmCharts:
     namespace: servarr
     version: "1.5.2"
     valuesFile: values.yaml
+
+configMapGenerator:
+  - name: media-init
+    files: [init.py]
+
+patches:
+  - target:
+      kind: Deployment
+      name: servarr-(sonarr|radarr)
+    patch: |-
+      - op: remove
+        path: /spec/template/spec/initContainers
+  - target:
+      kind: Deployment
+      name: servarr-(sonarr|radarr|prowlarr|qbittorrent|bazarr)
+    patch: |-
+      apiVersion: apps/v1
+      kind: Deployment
+      metadata:
+        name: init
+      spec:
+        template:
+          spec:
+            automountServiceAccountToken: false
+            volumes:
+              - name: init
+                configMap:
+                  name: media-init
+            initContainers:
+              - name: configure
+                image: python:3.13-alpine
+                command: [python, /init/init.py, "$(APP)"]
+                env:
+                  - name: APP
+                    valueFrom:
+                      fieldRef:
+                        fieldPath: metadata.labels['app.kubernetes.io/name']
+                envFrom:
+                  - secretRef:
+                      name: media-auth
+                volumeMounts:
+                  - {name: config, mountPath: /config}
+                  - {name: init, mountPath: /init, readOnly: true}
+  - target:
+      kind: Deployment
+      name: servarr-(sonarr|radarr)
+    patch: |-
+      - op: add
+        path: /spec/template/spec/initContainers/0/volumeMounts/-
+        value: {name: media, mountPath: /media}
+  - target:
+      kind: Deployment
+      name: servarr-jellyfin
+    patch: |-
+      - op: add
+        path: /spec/template/spec/containers/0/volumeMounts/1/readOnly
+        value: true
+      - op: add
+        path: /spec/template/spec/containers/0/volumeMounts/2/readOnly
+        value: true
+  - target:
+      kind: Ingress
+      name: servarr-(cleanuparr|bazarr|sonarr|radarr|prowlarr|seerr|jellyfin)
+    patch: |-
+      apiVersion: networking.k8s.io/v1
+      kind: Ingress
+      metadata:
+        name: protected
+        annotations:
+          nginx.ingress.kubernetes.io/auth-type: basic
+          nginx.ingress.kubernetes.io/auth-secret: dashboard-auth

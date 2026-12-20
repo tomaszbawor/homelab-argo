@@ -4,6 +4,8 @@ metadata:
   name: longhorn-ingress
   namespace: longhorn-system
   annotations:
+    nginx.ingress.kubernetes.io/auth-type: basic
+    nginx.ingress.kubernetes.io/auth-secret: dashboard-auth
     nginx.ingress.kubernetes.io/rewrite-target: /
     nginx.ingress.kubernetes.io/ssl-redirect: "true"
     # custom max body size for file uploading like backing image uploading
