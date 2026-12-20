@@ -25,17 +25,17 @@ if app == "qbittorrent":
     ini = configparser.RawConfigParser(strict=False)
     ini.optionxform = str
     ini.read(path)
-    for section in ("Preferences", "LegalNotice", "BitTorrent"):
+    for section in ("WebUI", "LegalNotice", "BitTorrent"):
         if not ini.has_section(section):
             ini.add_section(section)
     salt = os.urandom(16)
     digest = hashlib.pbkdf2_hmac("sha512", os.environ["QBIT_PASSWORD"].encode(), salt, 100000)
     password = ":".join(base64.b64encode(x).decode() for x in (salt, digest))
-    ini["Preferences"].update({
-        r"WebUI\Password_PBKDF2": f'"@ByteArray({password})"',
-        r"WebUI\Username": "admin",
-        r"WebUI\Address": "*",
-        r"WebUI\ServerDomains": "qbittorrent.entropymaker.com;servarr-qbittorrent-web;localhost",
+    ini["WebUI"].update({
+        "Password_PBKDF2": f'"@ByteArray({password})"',
+        "Username": "admin",
+        "Address": "*",
+        "ServerDomains": '"qbittorrent.entropymaker.com;servarr-qbittorrent-web;localhost"',
     })
     ini["LegalNotice"]["Accepted"] = "true"
     ini["BitTorrent"].update({
