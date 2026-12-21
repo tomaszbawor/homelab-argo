@@ -5,7 +5,13 @@ resources:
   - namespace.yaml
   - data.yaml
   - deployment.yaml
+  - web.yaml
 configMapGenerator:
+  - name: dashboard
+    files:
+      - nginx.conf
+      - index.html
+      - login.js
   - name: postgres-init
     files:
       - init.sql

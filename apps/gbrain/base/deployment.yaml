@@ -29,6 +29,12 @@ spec:
           persistentVolumeClaim: {claimName: gbrain}
         - name: init
           configMap: {name: postgres-init}
+        - name: dashboard
+          configMap: {name: dashboard}
+        - name: auth
+          secret: {secretName: dashboard-auth}
+        - name: session
+          emptyDir: {medium: Memory, sizeLimit: 1Mi}
       initContainers:
         - name: install
           image: curlimages/curl:8.17.0@sha256:43ebaa53d3806db6b1ce4353b6b26ae638ec1c167ee351524b05690f988bb20d
@@ -37,10 +43,12 @@ spec:
             capabilities: {drop: ["ALL"]}
           volumeMounts:
             - {name: data, mountPath: /data}
+            - {name: session, mountPath: /session}
           command: ["/bin/sh", "-ec"]
           args:
             - |
               umask 077
+              cat /proc/sys/kernel/random/uuid > /session/admin-token
               cd /data
               mkdir -p bin home db
               if [ ! -s home/db-password ]; then
@@ -84,6 +92,26 @@ spec:
             exec:
               command: [pg_isready, -h, "127.0.0.1", -U, gbrain, -d, gbrain]
       containers:
+        - name: dashboard
+          image: nginx:stable-bookworm@sha256:3b03dfd827515a07ccf4946000f0bbdd2a4fb6aca7499249fcb6b1f9726823d6
+          securityContext: *restricted
+          ports:
+            - {name: dashboard, containerPort: 8080}
+          command: ["/bin/sh", "-ec"]
+          args:
+            - |
+              umask 077
+              printf "proxy_set_body '{\"token\":\"%s\"}';\n" "$(cat /session/admin-token)" > /tmp/login.conf
+              exec nginx -c /dashboard/nginx.conf -g 'daemon off;'
+          volumeMounts:
+            - {name: dashboard, mountPath: /dashboard, readOnly: true}
+            - {name: auth, mountPath: /auth, readOnly: true}
+            - {name: session, mountPath: /session, readOnly: true}
+          readinessProbe:
+            tcpSocket: {port: dashboard}
+          resources:
+            requests: {cpu: 10m, memory: 16Mi}
+            limits: {memory: 64Mi}
         - name: gbrain
           image: debian:bookworm-slim@sha256:89752e4ca018819124905ecbc6990f385c0e2aab3b7cf7ccb104d7ad3fc5ab5b
           securityContext: *restricted
@@ -93,6 +121,7 @@ spec:
           workingDir: /brain
           volumeMounts:
             - {name: data, mountPath: /brain, subPath: home}
+            - {name: session, mountPath: /session, readOnly: true}
             - {name: data, mountPath: /usr/local/bin, subPath: bin, readOnly: true}
           command: ["/bin/sh", "-ec"]
           args:
@@ -104,8 +133,8 @@ spec:
               fi
               gbrain config set brain.audience personal
               gbrain transcripts archive off
-              cat /proc/sys/kernel/random/uuid > /tmp/admin-token
-              export GBRAIN_ADMIN_BOOTSTRAP_TOKEN="$(cat /tmp/admin-token)"
+              ln -sf /session/admin-token /tmp/admin-token
+              export GBRAIN_ADMIN_BOOTSTRAP_TOKEN="$(cat /session/admin-token)"
               exec gbrain serve --http --bind 127.0.0.1 --port 3131 --surface starter
           resources:
             requests: {cpu: 100m, memory: 256Mi}
