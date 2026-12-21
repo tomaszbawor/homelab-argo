@@ -24,7 +24,7 @@ ingress:
       secretName: entropymaker-com-tls
 image:
   repository: "pihole/pihole"
-  tag: "2026.11.0"
+  tag: "2026.12.0"
 persistentVolumeClaim:
   enabled: true
   existingClaim: pihole-rwo
