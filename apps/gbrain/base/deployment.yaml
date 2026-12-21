@@ -37,7 +37,7 @@ spec:
           emptyDir: {medium: Memory, sizeLimit: 1Mi}
       initContainers:
         - name: install
-          image: curlimages/curl:8.17.0@sha256:43ebaa53d3806db6b1ce4353b6b26ae638ec1c167ee351524b05690f988bb20d
+          image: curlimages/curl:8.24.0@sha256:dfbd2ed6ce77105eeb4d1311db1b852c8263bc77d14f69bc1324002f1bbfee3a
           securityContext: &restricted
             allowPrivilegeEscalation: false
             capabilities: {drop: ["ALL"]}
