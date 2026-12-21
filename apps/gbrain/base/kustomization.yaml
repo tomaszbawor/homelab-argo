@@ -6,7 +6,11 @@ resources:
   - data.yaml
   - deployment.yaml
   - web.yaml
+  - explorer.yaml
 configMapGenerator:
+  - name: webui-reader
+    files:
+      - webui-reader.sql
   - name: dashboard
     files:
       - nginx.conf
