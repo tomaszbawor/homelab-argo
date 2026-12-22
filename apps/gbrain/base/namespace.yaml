@@ -1,6 +1,0 @@
-apiVersion: v1
-kind: Namespace
-metadata:
-  name: gbrain
-  annotations:
-    argocd.argoproj.io/sync-options: Prune=false,Delete=false

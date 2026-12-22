@@ -16,5 +16,5 @@ spec:
       # Auto create copy of secret in other namespaces
       reflector.v1.k8s.emberstack.com/reflection-allowed: "true"
       reflector.v1.k8s.emberstack.com/reflection-auto-enabled: "true"
-      reflector.v1.k8s.emberstack.com/reflection-allowed-namespaces: "argocd,hajimari,longhorn-system,pihole,servarr,gbrain"
-      reflector.v1.k8s.emberstack.com/reflection-auto-namespaces: "argocd,hajimari,longhorn-system,pihole,servarr,gbrain"
+      reflector.v1.k8s.emberstack.com/reflection-allowed-namespaces: "argocd,hajimari,longhorn-system,pihole,servarr"
+      reflector.v1.k8s.emberstack.com/reflection-auto-namespaces: "argocd,hajimari,longhorn-system,pihole,servarr"
