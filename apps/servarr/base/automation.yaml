@@ -23,7 +23,7 @@ spec:
             seccompProfile: {type: RuntimeDefault}
           containers:
             - name: settings
-              image: python:3.13-alpine
+              image: python:3.15-alpine
               command: [python, -u, /settings/configure.py]
               envFrom:
                 - secretRef:
