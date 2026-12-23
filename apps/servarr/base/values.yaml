@@ -277,7 +277,7 @@ cleanuparr:
   enabled: true
   image:
     repository:  ghcr.io/cleanuparr/cleanuparr
-    tag: 2.11.3
+    tag: 2.11.5
   ingress:
     enabled: true
     className: nginx
