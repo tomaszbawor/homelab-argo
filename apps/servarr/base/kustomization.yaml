@@ -4,7 +4,6 @@ kind: Kustomization
 resources:
   - ./ns.yaml
   - config.yaml
-  - fileflows-deployment.yaml
   - automation.yaml
   - ./media-pv.yaml
   - ./media-pvc.yaml
